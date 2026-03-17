@@ -1,6 +1,15 @@
 spring:
   main:
     allow-circular-references: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:guest}
+    connection-timeout: 30000
+    ssl:
+      enabled: true
   datasource:
     url: jdbc:postgresql://localhost:5432/orderdb
     username: ${DB_USER}
@@ -28,6 +37,15 @@ spring:
 
 server:
   port: 8083
+
+rabbitmq:
+  exchange:
+    name: order.exchange
+  queue:
+    name: order.queue
+  routing:
+    key: order.tracking
+
 eureka:
   client:
     service-url:
@@ -77,6 +95,12 @@ resilience4j:
 
 app:
   message: Hello
+
+logging:
+  level:
+    org:
+      springframework:
+        amqp: DEBUG
 
 
 
