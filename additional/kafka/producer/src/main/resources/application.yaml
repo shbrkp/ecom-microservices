@@ -1,6 +1,11 @@
 spring:
   application:
     name: producer
+  cloud:
+    function:
+      definition: uppercase
+    function.web.path: /uppercase
+
   kafka:
     producer:
       bootstrap-servers: localhost:9092

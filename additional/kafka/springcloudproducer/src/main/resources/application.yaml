@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: springcloudproducer
+  cloud:
+    function:
+      definition: uppercase
+    function.web.path: /uppercase
+server:
+  port: 8087
